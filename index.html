@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+html{ scroll-behavior:smooth; }
+body{ background:#471441; }
+
+.container{
+  max-width:1200px;
+  margin:30px auto;
+}
+/* EDUCATION (MATCH EXPERIENCE STYLE) */
+.edu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.edu-card{
+  position:relative;
+  padding-left:25px;
+  border-left:3px solid #471441;
+}
+
+.edu-card::before{
+  content:"";
+  position:absolute;
+  left:-9px;
+  top:4px;
+  width:14px;
+  height:14px;
+  background:#471441;
+  border-radius:50%;
+}
+/*typing effect*/
+.tech-role{
+  font-size:20px;
+  margin-top:10px;
+  color:#444;
+  height:24px;
+}
+
+.edu-date{
+  font-size:14px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+.edu-date span{
+  color:#471441;
+}
+
+.edu-card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.edu-card p{
+  color:#555;
+  line-height:1.6;
+}
+
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  height:95vh;
+  background:#1f1f1f;
+  color:#fff;
+  position:fixed;
+  top:30px;
+  left:50%;
+  transform:translateX(-600px);
+}
+.profile img{ width:100%; }
+.menu{ list-style:none; }
+.menu li{
+  padding:15px 20px;
+  border-bottom:1px solid #333;
+}
+.menu li a{
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  justify-content:space-between;
+}
+.menu li:hover{ background:#471441; }
+
+.social{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+}
+.social-btn{
+  width:140px;
+  padding:10px;
+  background:#471441;
+  color:#fff;
+  text-align:center;
+  border-radius:6px;
+  text-decoration:none;
+}
+.social-btn:hover{ background:#471441; }
+
+/* Main */
+.main{
+  margin-left:300px;
+  background:#fff;
+}
+
+/* Hero */
+.hero{
+  padding:40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.hero h1{ font-size:40px; }
+.hero span{ color:#471441; }
+.hero img{ width:260px; }
+
+/* Buttons */
+.resume{
+  margin-top:15px;
+  padding:15px;
+  width:100%;
+  border:none;
+  background:#fb92ef;
+  color:#0a070a;
+}
+.hire-btn{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  background:#471441;
+}
+
+/* Sections */
+.section{
+  padding:40px;
+  border-top:10px solid #471441;
+}
+.section h2{ font-size:32px; }
+.underline{
+  width:60px;
+  height:4px;
+  background:#471441;
+  margin:10px 0 25px;
+}
+
+/* About */
+.about-content{
+  display:flex;
+  gap:40px;
+}
+.about-content img{ width:260px; }
+
+
+
+/* Grid */
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.card{
+  border-left:3px solid #471441;
+  padding-left:20px;
+}
+
+/* ui ux project */
+.project-link{
+  text-decoration:none;
+  color:inherit;
+}
+
+.project-card{
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.project-card:hover{
+  background:#fff5f3;
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.project-sub{
+  font-size:14px;
+  color:#777;
+  margin-top:8px;
+}
+
+/* Certification */
+.Certification-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+.Certification-box i{
+  font-size:40px;
+  color:#471441;
+  margin-bottom:15px;
+}
+
+
+
+/* CONTACT */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.contact-info p{
+  margin-bottom:15px;
+  color:#444444;
+}
+.contact-info i{
+  font-size:22px;
+  color:#471441;
+  margin-right:10px;
+}
+.contact-social{
+  margin-top:25px;
+}
+.contact-social a{
+  font-size:24px;
+  display:inline-flex;
+  width:40px;
+  height:40px;
+  background:#471441;
+  color:#000000;
+  justify-content:center;
+  align-items:center;
+  margin-right:10px;
+  text-decoration:none;
+}
+/*profile style*/
+.code-bg{
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(135deg,#471441,#1f1f1f);
+}
+.fa{ font-size:22px; width:15px; }
+.contact-social i{ font-size:35px; }
+
+/* Form */
+.form-group{
+  margin-bottom:15px;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:12px;
+  border:2px solid #fb92ef;
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.send-btn{
+  background:#fb92ef;
+  border:none;
+  padding:12px 20px;
+}
+/* ======================
+   MOBILE FIX (IMPORTANT)
+   ====================== */
+@media screen and (max-width: 768px) {
+
+  body{
+    overflow-x: hidden;
+  }
+
+  /* FIX SIDEBAR */
+  .sidebar{
+    position: relative;
+    width: 100%;
+    height: auto;
+    top: 0;
+    left: 0;
+    transform: none;   /* 🔥 THIS FIXES IT */
+  }
+
+  /* FIX MAIN CONTENT */
+  .main{
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* HERO FIX */
+  .hero{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero img{
+    width: 180px;
+    margin: 20px auto;
+  }
+
+  /* ABOUT + GRIDS */
+  .about-content,
+  .grid-2,
+  .edu-grid,
+  .contact-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  /* TEXT SIZE */
+  .hero h1{
+    font-size: 28px;
+  }
+
+  .section{
+    padding: 25px;
+  }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 480px){
+  .hero h1{
+    font-size: 24px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="profile">
+    <img src="profile.png">
+  </div>
+  <ul class="menu">
+    <li><a href="#home">Home <i class="fa fa-home"></i></a></li>
+    <li><a href="#about">About <i class="fa fa-user"></i></a></li>
+    <li><a href="#education">Education <i class="fa fa-book"></i></a></li>
+    <li><a href="#experience">Project <i class="fa fa-star"></i></a></li>
+    <li><a href="#certification">Certification <i class="fa fa-list"></i></a></li>
+    
+    <li><a href="#contact">Contact <i class="fa fa-envelope"></i></a></li>
+  </ul>
+  
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<!-- Home -->
+<section class="hero" id="home">
+  <div>
+    <p style="line-height: 4;">
+    I'm<br>
+    <h1>Merlinpriya M</h1><br></p>
+    <p class="tech-role">
+  <span id="typing"></span>
+</p>
+
+  </div>
+  <div>
+    <img src="profile.png">
+<a href="./resume.pdf" target="_blank">
+  <button class="resume">Resume</button>
+</a>
+
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <h2>About Me</h2>
+  <div class="underline"></div>
+
+  <div class="about-content">
+    <div class="about-card">
+      <h3>
+        Skilled in <b>UI/UX design</b> and responsive frontend development,
+        ensuring modern, user-friendly digital experiences.
+        <br><br>
+
+        I have hands-on experience in developing
+        database-driven systems, interactive user interfaces,
+        and clean backend architectures.
+        <br><br>
+
+        Passionate about AI-powered solutions, video processing,
+        and intelligent system design that solve real-world problems.
+        <br><br>
+
+        Java Developer with a strong foundation in Core Java, OOP, JDBC, and Spring Boot, focused on building
+        scalable and maintainable applications.
+        <br><br>
+
+        I believe in clean code, performance optimization, and
+        continuously learning new technologies to grow as a software professional.
+      </h3>
+    </div>
+  </div>
+</section>
+
+</section>
+<!-- Education -->
+<section class="section" id="education">
+  <h2>Education</h2>
+  <div class="underline"></div>
+
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-date">2022 <span>to</span> 2026</div>
+      <h3>B.E COMPUTER SCIENCE AND ENGINEERING</h3>
+      <p>Kathir College Of Engineering</p>
+      <p>CGPA - 7.5</p>
+    </div>
+
+  
+
+    <div class="edu-card">
+      <div class="edu-date">2021 <span>to</span> 2022</div>
+      <h3>HIGHER SECONDARY</h3>
+      <p>A.R.C Matriculation Higher Secondary School</p>
+      <p>72%</p>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-date">2019 <span>to</span> 2020</div>
+      <h3>SSLC</h3>
+      <p>A.R.C Matriculation Higher Secondary School</p>
+      <p>79%</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- Project -->
+<section class="section" id="project">
+  <h2>Project</h2>
+  <div class="underline"></div>
+  <div class="grid-2">
+    <a href="https://www.figma.com/design/iAhact1kEIqRFC0V4gicci/Untitled?node-id=0-1&p=f&t=XgP63X7PJgYbamKz-0"
+       target="_blank"
+       class="project-link">
+      <div class="card project-card">
+        <h3>Tourism Agent App (UI/UX)</h3>
+        <p class="project-sub">View Design on Figma</p>
+      </div>
+    </a>
+
+    <a href="https://github.com/MerlinPriya17/online-quiz-platform/tree/main" target="_blank" class="project-link">
+      <div class="card project-card">
+        <h3>Online Quiz Platform System (Java)</h3>
+        <p class="project-sub">View Project</p>
+      </div>
+    </a>
+
+    <a href="https://your-ai-video-captioning-project-link.com" target="_blank" class="project-link">
+      <div class="card project-card">
+        <h3>AI Video Captioning (Python)</h3>
+        <p class="project-sub">View Project</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Certification -->
+<section class="section" id="certification">
+  <h2>Certification</h2>
+  <div class="underline"></div>
+  <div class="grid-2">
+    <div class="certification">
+      
+      <h3>Java Internship</h3>
+      <p>Navodita Infotech</p>
+    </div>
+    <div class="certification">
+      
+      <h3>Full Stack Developer Internship</h3>
+      <p>Altruisty</p>
+    </div>
+    <div class="certification">
+      
+      <h3>Web Developer Internship</h3>
+      <p>Elevate Labs</p>
+    </div>
+    <div class="certification">
+      
+      <h3>Java Programming with Data structure and Algorithm</h3>
+      <p>Smart Yugam Academy</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  <div class="underline"></div>
+
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <p><i class="fa fa-user" style="color: #9c1d78;"></i> Merlinpriya M</p>
+   
+      <p>
+  <i class="fa fa-envelope" style="color:#9c1d78;"></i>
+  <a href="mailto:merlinpriya34@gmail.com" class="contact-link">
+    merlinpriya34@gmail.com
+  </a>
+</p>
+
+      <p>
+  <i class="fa fa-phone" style="color:#9c1d78;"></i>
+  <a href="tel:6374107331" class="contact-link">
+    6374107331
+  </a>
+</p>
+
+      <p>
+  <i class="fa fa-map-marker-alt" style="color:#9c1d78;"></i>
+  <a href="https://www.google.com/maps/search/?api=1&query=Somanur,Coimbatore"
+     target="_blank"
+     class="contact-link">
+    85E2/3 Somanur, Coimbatore
+  </a>
+</p>
+
+
+      <div class="contact-social">
+        <a href="https://www.linkedin.com/in/merlin-priya-9822002a1/" target="_blank">
+
+        <i class="fa-brands fa-linkedin" style="color: #fb92ef;"></i>
+        <a href="https://github.com/MerlinPriya17"target="_blank">
+        <i class="fa-brands fa-square-github " style="color: #fb92ef;"></i>
+        </a>
+      </div>
+    </div>
+
+  <!-- EMAILJS FORM -->
+  <form id="contact-form">
+
+    <div class="form-row">
+      <div class="form-group">
+        <input type="text" name="name" placeholder="Your Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your Email" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="text" name="subject" placeholder="Subject" required>
+    </div>
+
+    <div class="form-group">
+      <textarea name="message" rows="6" placeholder="Message" required></textarea>
+    </div>
+
+    <button class="send-btn" type="submit">Send Message</button>
+  </form>
+
+</div>
+</section>
+
+<!-- EMAILJS SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("OK_JdRBBcaj12Cv7j");   // 🔴 PUT YOUR PUBLIC KEY HERE
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_8z8baiz",     // 🔴 PUT SERVICE ID
+    "template_k1m2xap",    // 🔴 PUT TEMPLATE ID
+    this
+  ).then(
+    function(){
+      alert("Message sent successfully!");
+      document.getElementById("contact-form").reset();
+    },
+    function(error){
+      alert("Failed to send message!");
+      console.log(error);
+    }
+  );
+});
+</script>
+
+  </div>
+</section>
+
+</div>
+</div>
+<script>
+const roles = [
+  
+  "UI/UX Designer",
+  "AI & Web Enthusiast",
+  "Java Developer"
+  
+];
+
+let i = 0, j = 0;
+const typing = document.getElementById("typing");
+
+function typeEffect(){
+  if(j < roles[i].length){
+    typing.innerHTML += roles[i].charAt(j);
+    j++;
+    setTimeout(typeEffect, 100);
+  } else {
+    setTimeout(eraseEffect, 1500);
+  }
+}
+
+function eraseEffect(){
+  if(j > 0){
+    typing.innerHTML = roles[i].substring(0, j-1);
+    j--;
+    setTimeout(eraseEffect, 60);
+  } else {
+    i = (i + 1) % roles.length;
+    setTimeout(typeEffect, 300);
+  }
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
